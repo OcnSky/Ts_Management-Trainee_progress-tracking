@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管培生带教看板</title>
+  <style>
+    :root{--ink:#17211b;--muted:#66736b;--paper:#f4f1e9;--card:#fffdf8;--line:#dedbd1;--green:#1f6d50;--green2:#dbece3;--amber:#bd7a17;--amber2:#fff0cf;--red:#b94338;--red2:#f8ded9;--blue:#315f75;--blue2:#e5eef2;--shadow:0 14px 34px rgba(35,45,38,.08)}
+    *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1460px;margin:auto;padding:28px}
+    header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:26px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:800}.title{font-family:Georgia,"Songti SC",serif;font-size:34px;line-height:1.1;margin:7px 0}.sub{color:var(--muted);font-size:14px;line-height:1.55}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650}.btn:hover{border-color:#a8b1aa}.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+    .tabs{display:flex;gap:7px;margin-bottom:18px;overflow:auto}.tab{border:0;background:transparent;padding:10px 14px;border-radius:999px;color:var(--muted);font-weight:650;white-space:nowrap}.tab.active{background:var(--ink);color:white}.view{display:none}.view.active{display:block}
+    .metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:16px}.metric,.card{background:var(--card);border:1px solid rgba(222,219,209,.9);border-radius:16px;box-shadow:var(--shadow)}.metric{padding:18px}.metric .label{color:var(--muted);font-size:13px}.metric .num{font:700 30px Georgia,serif;margin:7px 0 2px}.metric .hint{font-size:12px;color:var(--muted);line-height:1.45}
+    .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.wide-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.card{padding:20px}.card-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}.card-title h2{font:700 20px Georgia,"Songti SC",serif;margin:0}.linkbtn{border:0;background:none;color:var(--green);font-weight:750;padding:3px}.section-kicker{font-size:10px;letter-spacing:.12em;color:var(--green);font-weight:800;margin-bottom:5px}
+    .people{display:grid;gap:12px}.person{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:1.25fr .75fr .75fr 1fr;gap:12px;align-items:center;background:#fff}.person:hover{border-color:#a8b1aa}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:var(--green);font-weight:800}.person-head{display:flex;gap:11px;align-items:center}.name{font-weight:750}.meta{font-size:12px;color:var(--muted);margin-top:3px}.small-label{font-size:11px;color:var(--muted);margin-bottom:5px}.value{font-size:14px;font-weight:650}.bar{height:7px;background:#e7e5de;border-radius:8px;overflow:hidden;margin-top:7px}.bar span{height:100%;display:block;background:var(--green);border-radius:8px}.badge{display:inline-block;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:750}.badge.green{background:var(--green2);color:var(--green)}.badge.amber{background:var(--amber2);color:#89560e}.badge.red{background:var(--red2);color:var(--red)}.badge.blue{background:var(--blue2);color:var(--blue)}
+    .todo{display:grid;gap:12px}.todo-item{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:start;padding-bottom:12px;border-bottom:1px dashed var(--line)}.todo-item:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);margin-top:6px}.todo-main{font-size:14px;font-weight:650}.todo-sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}.date{font-size:12px;color:var(--muted)}
+    .profile-top{display:grid;grid-template-columns:1.1fr 1.9fr;gap:16px;margin-bottom:16px}.profile-id{display:flex;gap:15px;align-items:center}.profile-id .avatar{width:62px;height:62px;font-size:22px}.profile-name{font:700 26px Georgia,"Songti SC",serif}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info-grid .value{font-size:15px}.health{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.health-item{background:#f7f5ee;border-radius:12px;padding:14px}.health-score{font:700 24px Georgia,serif;margin-top:7px}
+    .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.section-list{display:grid;gap:13px}.row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding-bottom:12px;border-bottom:1px dashed var(--line)}.row:last-child{border-bottom:0;padding-bottom:0}.row-main{font-weight:680;font-size:14px}.row-sub{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5}.empty{color:var(--muted);text-align:center;padding:18px;font-size:13px}
+    .insight-box{background:#f7f5ee;border:1px solid var(--line);border-radius:14px;padding:15px;line-height:1.65;font-size:14px}.keywords{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.keyword{background:var(--blue2);color:var(--blue);border-radius:999px;padding:5px 9px;font-size:12px;font-weight:750}
+    .path{display:grid;gap:10px}.path-item{display:grid;grid-template-columns:90px 92px 1fr 1fr auto;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.path-time{font-weight:800;color:var(--green);font-size:13px}.path-stage{font-weight:750;font-size:13px}.path-task,.path-output{font-size:12px;color:var(--muted);line-height:1.5}.path-output strong{color:var(--ink)}
+    .timeline{display:grid;gap:10px;margin-top:14px}.timeline-item{border-left:3px solid var(--green);padding:2px 0 10px 12px}.timeline-date{font-size:12px;color:var(--green);font-weight:800}.timeline-title{font-weight:700;margin-top:3px;font-size:14px}.timeline-action{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px}details.history{margin-top:8px}details.history summary{cursor:pointer;color:var(--green);font-weight:750;font-size:13px}
+    .review-grid{display:grid;gap:10px}.review-row{display:grid;grid-template-columns:96px 1.15fr 1fr;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}.review-time{font-weight:800;color:var(--green);font-size:13px}.review-focus,.review-decision{font-size:12px;color:var(--muted);line-height:1.5}.review-focus strong,.review-decision strong{color:var(--ink)}
+    dialog{border:0;padding:0;border-radius:18px;width:min(820px,calc(100% - 28px));max-height:90vh;box-shadow:0 28px 80px rgba(0,0,0,.2);background:var(--card)}dialog::backdrop{background:rgba(19,26,22,.48)}.modal-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;font:700 22px Georgia,"Songti SC",serif}.close{border:0;background:none;font-size:25px;color:var(--muted)}.form{padding:22px;overflow:auto;max-height:calc(90vh - 142px)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{border:1px solid var(--line);background:white;padding:10px 11px;border-radius:9px;color:var(--ink);width:100%}.field textarea{min-height:82px;resize:vertical}.field textarea.tall{min-height:132px}.form-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}.modal-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:none}
+    @media(max-width:1160px){.metrics{grid-template-columns:repeat(3,1fr)}.health{grid-template-columns:repeat(3,1fr)}.path-item{grid-template-columns:90px 92px 1fr}.path-item .badge{justify-self:start}.review-row{grid-template-columns:90px 1fr}}@media(max-width:930px){.metrics{grid-template-columns:1fr 1fr}.grid,.wide-grid,.profile-top,.profile-grid{grid-template-columns:1fr}.person{grid-template-columns:1fr 1fr}.person-head{grid-column:1/-1}.path-item{grid-template-columns:1fr}.review-row{grid-template-columns:1fr}}@media(max-width:580px){.shell{padding:18px}header{display:block}.actions{margin-top:15px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:14px}.form-grid,.info-grid,.health{grid-template-columns:1fr}.person{grid-template-columns:1fr}.title{font-size:29px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <div class="eyebrow">TALENT DEVELOPMENT</div>
+      <h1 class="title">管培生带教看板</h1>
+      <div class="sub" id="updatedAt">培养进度、年度路径、阶段产出与带教动作的共同工作台</div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="exportData()">备份数据</button>
+      <button class="btn" onclick="document.getElementById('fileInput').click()">恢复数据</button>
+      <input id="fileInput" type="file" accept="application/json" hidden onchange="importData(event)">
+      <button class="btn primary" onclick="openEdit(currentProfile || 'p1')">＋ 编辑档案</button>
+    </div>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-view="overview">总览</button>
+    <button class="tab" data-view="p1">Flora</button>
+    <button class="tab" data-view="p2">小问</button>
+  </nav>
+  <main id="overview" class="view active"></main>
+  <main id="p1" class="view"></main>
+  <main id="p2" class="view"></main>
+</div>
+
+<dialog id="editDialog">
+  <div class="modal-head"><h2>编辑个人档案</h2><button class="close" onclick="editDialog.close()">×</button></div>
+  <form id="editForm">
+    <div class="form">
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <div class="field"><label>姓名 / 称呼</label><input name="name" required></div>
+        <div class="field"><label>当前方向</label><input name="department"></div>
+        <div class="field"><label>培养阶段</label><input name="stage"></div>
+        <div class="field"><label>带教人</label><input name="mentor"></div>
+        <div class="field"><label>入职日期</label><input name="joinDate" type="date"></div>
+        <div class="field"><label>健康状态</label><select name="status"><option value="green">绿色 · 按计划推进</option><option value="amber">黄色 · 需要关注</option><option value="red">红色 · 需要介入</option></select></div>
+        <div class="field"><label>培养计划完成率（0–100）</label><input name="progress" type="number" min="0" max="100"></div>
+        <div class="field"><label>能力达成（0–100）</label><input name="ability" type="number" min="0" max="100"></div>
+        <div class="field"><label>投入与体验（0–100）</label><input name="engagement" type="number" min="0" max="100"></div>
+        <div class="field"><label>最近一次 1 对 1</label><input name="lastOneOnOne" type="date"></div>
+        <div class="field"><label>带教执行率（0–100）</label><input name="mentoringCompletion" type="number" min="0" max="100"></div>
+        <div class="field"><label>定岗准备度（0–100）</label><input name="readiness" type="number" min="0" max="100"></div>
+        <div class="field full"><label>年度培养目标</label><textarea name="annualGoal"></textarea></div>
+        <div class="field full"><label>年度关键词（用“｜”分隔）</label><input name="annualKeywords"></div>
+        <div class="field full"><label>一年培养路径（每行：“时间｜阶段｜培养重点/关键任务｜评估产出｜状态”）</label><textarea class="tall" name="annualPath"></textarea></div>
+        <div class="field full"><label>关键带教动作 / 节奏（每行一项）</label><textarea name="mentorCadence"></textarea></div>
+        <div class="field full"><label>阶段通过标准</label><textarea name="passCriteria"></textarea></div>
+        <div class="field full"><label>当前培养目标</label><textarea name="goal"></textarea></div>
+        <div class="field full"><label>培养计划与里程碑（短期，每行：“任务｜时间节点｜状态”）</label><textarea name="plan"></textarea></div>
+        <div class="field full"><label>近期成果（每行：“成果｜说明”）</label><textarea name="achievements"></textarea></div>
+        <div class="field full"><label>能力观察（每行：“能力｜事实依据”）</label><textarea name="competencies"></textarea></div>
+        <div class="field full"><label>带教记录（每行：“日期｜辅导主题｜结论/行动”）</label><textarea name="mentoringNotes"></textarea></div>
+        <div class="field full"><label>多方评价（每行：“评价方｜评分｜事实反馈”）</label><textarea name="feedback"></textarea></div>
+        <div class="field full"><label>体验与状态</label><textarea name="experience"></textarea></div>
+        <div class="field full"><label>复盘观察快照</label><textarea name="observationSummary"></textarea></div>
+        <div class="field full"><label>历史复盘留档（每行：“日期｜观察/问题｜建议动作”）</label><textarea class="tall" name="reviewRecords"></textarea></div>
+        <div class="field full"><label>风险与需要的支持</label><textarea name="risk"></textarea></div>
+        <div class="field full"><label>下一步行动（每行：“行动｜负责人｜截止日期｜状态”）</label><textarea name="actions"></textarea></div>
+        <div class="field full"><label>定岗方向 / 发展建议</label><textarea name="placement"></textarea></div>
+      </div>
+      <div class="form-note">建议使用方式：实时页面只看当前判断、阶段状态和待办；历史复盘、年度路径和通过标准保留在档案里，可持续更新不覆盖。</div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn" onclick="editDialog.close()">取消</button><button class="btn primary" type="submit">保存更新</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast">已保存</div>
+
+<script>
+const STORAGE_KEY='mt-dashboard-v2-annual-plan';
+const LEGACY_KEY='mt-dashboard-v1';
+const SEED_VERSION='annual-plan-2026-07-15-flora-no-sp';
+const editDialog=document.getElementById('editDialog');
+
+const reviewMechanism=[
+ '第3个月｜基础习惯、岗位理解、执行稳定性、主动汇报｜是否继续当前方向；是否需要调整带教强度',
+ '第6个月｜独立完成项目/模块的能力、数据分析、结果闭环｜是否进入准定岗观察；是否扩大任务权限',
+ '第9个月｜模块Owner意识、跨角色协同、稳定交付｜是否扩大职责；是否明确定岗方向',
+ '第12个月｜业务结果、发展潜力、文化匹配、长期留任价值｜定岗 / 继续培养 / 调整方向 / 重点干预'
+];
+
+const defaults={seedVersion:SEED_VERSION,updatedAt:new Date().toISOString(),reviewMechanism,people:{
+ p1:{id:'p1',name:'Flora',department:'TK 运营 / 达人增长方向',stage:'轮岗实操期',mentor:'Vicky',joinDate:'',status:'amber',progress:58,ability:48,engagement:72,mentoringCompletion:70,readiness:42,lastOneOnOne:'2026-07-14',
+  annualGoal:'将 Flora 培养为能够独立负责 TK 运营增长模块的储备运营骨干，重点验证其数据分析、过程管理、达人增长项目推进和结果闭环能力。',
+  annualKeywords:'项目推进｜数据体感｜达人增长｜结果闭环',
+  annualPath:'1-2个月｜补基础｜熟悉 TK 运营流程、商品/内容/达人/数据链路；建立每日任务清单和周复盘机制。｜《TK运营岗位地图》《周任务追踪表》｜进行中\n3-4个月｜强闭环｜所有长周期任务拆节点；每周完成一次 GMV、达人贡献和转化数据分析。｜《TK周数据分析报告》《项目节点追踪表》｜待推进\n5-6个月｜做项目｜独立负责一个达人增长项目，从目标、策略、执行到复盘完整闭环。｜《达人增长项目复盘》｜待推进\n7-9个月｜准定岗｜独立负责一个 TK 运营子模块，如达人维护、内容转化或重点账号跟进。｜《模块运营月报》《问题改善案例》｜待推进\n10-12个月｜深耕提升｜主导一次跨角色协同项目，协调达人、商品、投放或店铺资源。｜年度答辩：《TK增长模块经营复盘与下一年度规划》｜待推进',
+  mentorCadence:'业务导师每周一次，聚焦项目推进、数据分析和运营逻辑，避免只做操作答疑。\n发展导师每月一次，关注职业化、抗压能力、复盘深度和长期发展意愿。\n所有超过3天的任务必须拆成里程碑，明确节点、责任人、截止时间和关闭标准。\n每周固定用 GMV = 流量 × 转化率 × 客单价 拆解一次业务问题，并输出可执行动作。',
+  passCriteria:'第6个月应能独立推动一个增长项目并完成复盘；第9个月应能稳定负责一个运营子模块；第12个月通过年度答辩后，可优先考虑定岗至 TK运营或达人增长运营。',
+  plan:'完成 TK 运营岗位交接｜2026-07｜进行中\n建立长周期任务排期与节点追踪｜2026-07｜进行中\n形成达人增长动作方案｜2026-07｜待推进',
+  goal:'在 TK 运营方向建立结果导向、数据体感与过程闭环，能够把长周期任务拆成可追踪节点，并独立推动达人增长动作。',
+  achievements:'岗位调动承接｜从原达人相关经验转向 TK 运营，进入新岗位实操\n周复盘参与｜围绕店铺数据、周报和前中后端链路进行复盘\n业务动作准备｜开始围绕达人增长方向制定后续动作',
+  competencies:'过程管理｜长周期任务排期和节点追踪不足，需用工具固化过程\n闭环意识｜容易停留在“已跟进”，需用明确时限判断是否真正关闭\n数据分析｜业务数据体感不足，需先建立自己的分析框架\n抗压心态｜临近截止容易焦虑，需通过高压场景训练稳定交付',
+  mentoringNotes:'2026-07-10｜管培生周复盘｜介绍过程管理工具，明确具体节点并拆分任务\n2026-07-13｜周复盘分析｜从周报中识别汇报习惯与运营逻辑割裂问题\n2026-07-14｜管培生周复盘｜围绕结果导向、数据分析和闭环意识做专项辅导',
+  feedback:'带教者｜观察｜基础操作已掌握，但运营底层逻辑和任务优先级仍需强化\n带教者｜风险提示｜问题积压会放大焦虑，影响工作质量与思考深度',
+  experience:'当前主要压力来自任务临近截止时的焦虑和准备仓促。建议以“提前设节点 + 数据框架先行 + 小闭环复盘”降低不确定性。',
+  observationSummary:'当前画像：Flora 已进入 TK 运营实操，但核心短板不是操作本身，而是长周期任务的排期、闭环和数据体感。带教重点应从“告诉她怎么做”转向“让她先讲清目标、节点、数据依据和关闭标准”。',
+  reviewRecords:'2026-07-02｜岗位调动后方向明确为 TK 运营，需要承接新岗位交接与业务理解｜快速决策后放手实操，减少带教人过度兜底\n2026-07-10｜面对周期较长任务时缺少排期和过程节点，导致过程不可追踪、结果不受控｜引入过程管理工具，拆出具体节点和交付物\n2026-07-13｜尚未养成及时汇报/沟通习惯，细碎工作易遗漏；掌握基础操作但运营底层逻辑仍割裂｜解释 Why 而不只讲 How，让任务被识别为高优先级\n2026-07-14｜缺乏结果导向的时间预期与闭环意识，问题积压后容易焦虑；对业务数据体感不足，过度依赖外部工具｜设定明确时限和追踪机制，通过数据分析建立业务体感，设置更高压场景训练心态\n2026-07-14｜TK 需要更多增长，Flora 的时间可考虑向达人板块倾斜｜结合过往达人经历，与达人端口沟通制定达人动作',
+  risk:'黄色关注：长周期任务容易失控；问题积压后焦虑上升；数据分析准备仓促会影响判断质量。',
+  actions:'建立 TK 运营任务追踪表｜Flora｜2026-07-18｜待推进\n每个长周期任务拆出里程碑和关闭标准｜Flora｜2026-07-19｜待推进\n围绕达人增长输出一版动作方案｜Flora｜2026-07-20｜待推进\n每次周报先写数据判断框架再填结论｜Flora｜2026-07-20｜进行中',
+  placement:'年度建议：走 TK增长型运营路线，重点压项目推进和增长结果。暂不建议立即定岗，应通过未来6-12个月真实业务产出完成验证。'},
+ p2:{id:'p2',name:'小问',department:'Shopee 店铺运营方向',stage:'轮岗实操期',mentor:'Vicky',joinDate:'',status:'amber',progress:55,ability:46,engagement:74,mentoringCompletion:68,readiness:40,lastOneOnOne:'2026-07-14',
+  annualGoal:'将小问培养为能够独立管理 Shopee 店铺基础模块的运营人才，重点验证其清单化执行、主动汇报、优先级排序、店铺数据分析和模块改善能力。',
+  annualKeywords:'清单执行｜主动汇报｜店铺分析｜模块改善',
+  annualPath:'1-2个月｜立标准｜建立每日店铺运营清单，覆盖商品、价格、库存、ERP、活动、异常反馈。｜《Shopee每日运营清单》《遗漏项复盘》｜进行中\n3-4个月｜练分析｜每周用 GMV 公式和转化漏斗分析一个店铺问题，形成从数据到动作的推导。｜《Shopee店铺周分析报告》｜待推进\n5-6个月｜管模块｜承接价格监控、商品优化、活动报名或转化提升中的一个模块。｜《店铺模块优化复盘》｜待推进\n7-9个月｜准定岗｜独立负责一个店铺或稳定运营板块，能发现问题并提出改善动作。｜《月度店铺运营复盘》｜待推进\n10-12个月｜深耕提升｜主导一次店铺改善项目，如提升转化率、优化活动效果或降低异常率。｜年度答辩：《Shopee店铺运营改善项目复盘》｜待推进',
+  mentorCadence:'前3个月业务导师每周两次短反馈，重点纠偏店铺操作、优先级和分析框架。\n3个月后改为每周一次复盘，逐步减少手把手指导，扩大独立负责范围。\n每次口头沟通后，小问必须用文字确认 What、Who、When、Criteria，训练闭环意识。\n每天提交店铺任务清单、完成状态和异常项；每周复盘遗漏项和排序偏差。',
+  passCriteria:'第6个月应能独立管理一个店铺运营小模块；第9个月应能承担稳定板块并提出改善动作；第12个月通过年度答辩后，可优先考虑定岗至 Shopee店铺运营、平台运营或商品运营支持。',
+  plan:'完成 Shopee 运营岗位交接｜2026-07｜进行中\n建立每日工作清单与汇报机制｜2026-07｜进行中\n掌握店铺分析框架和 GMV/转化漏斗拆解｜2026-07｜进行中',
+  goal:'在 Shopee 运营方向形成稳定的工作清单、及时汇报习惯和基础数据分析框架，能够从店铺表现推导到具体执行动作。',
+  achievements:'店铺运营实操｜已参与店铺/ERP 操作、价格互查和店铺数据分析\n岗位职责梳理｜围绕 Shopee 运营确认每日工作清单和权责利\n周报材料修改｜参与周报与店铺表现复盘',
+  competencies:'工具使用｜已接触具体工具，但迁移到实际任务的惯性不足\n优先级管理｜任务前需要先说清最重要事项和排序理由\n运营判断｜基础思路存在，但较依赖过往经验，需在真实场景补全\n数据分析｜缺少先搭框架、再看全量数据并留出思考时间的习惯',
+  mentoringNotes:'2026-06-30｜工具与优先级带教｜要求在具体任务中使用工具作为汇报载体\n2026-07-02｜店铺运营带教｜梳理岗位说明、每日清单和权责利\n2026-07-14｜管培生周复盘｜通过 GMV 公式、转化漏斗和环比数据补齐分析链路',
+  feedback:'带教者｜观察｜基础思维经引导后能够出现，但还需要更多真实工作面来校准\n带教者｜风险提示｜如果只做操作、不建立分析框架，容易出现周报割裂和问题定位不准',
+  experience:'当前状态适合继续通过具体店铺任务拉练。带教时不宜一次性灌输过多细节，应突出 Top 3 核心，并要求其用文字确认 What、Who、When、Criteria。',
+  observationSummary:'当前画像：小问已经进入 Shopee 运营实操，关键不是“会不会做单点操作”，而是能否形成清单化工作、及时汇报和数据分析链路。带教重点应落在工具使用惯性、优先级排序、GMV/漏斗拆解和复盘留痕。',
+  reviewRecords:'2026-06-30｜已给具体工具但尚未自然迁移到实际工作中，工作优先级排期仍有问题｜下个具体任务要求直接使用工具作为汇报载体，任务前先对齐最重要的事及排序原因\n2026-07-01｜围绕店铺/ERP 操作、价格互查、店铺数据分析进行带教，开始进入店铺运营实操｜继续用具体任务牵引岗位逻辑、职责和操作熟练度\n2026-07-02｜问题暴露不多，说明实际执行面还不够广；经引导后有基础思路，但更多依赖过往经验｜扩大真实工作场景，在实操中补全运营判断\n2026-07-02｜岗位调动后方向明确为 Shopee 运营，需要完成交接和岗位职责梳理｜明确每日工作清单与岗位权责利，带教人控制单日答疑时间\n2026-07-13｜尚未养成及时汇报/沟通习惯，细碎工作易遗漏；掌握基础操作但运营底层逻辑仍割裂｜解释 Why 而不只讲 How，让任务被识别为高优先级\n2026-07-14｜没有养成先搭分析框架、再留出时间思考和看全量数据的习惯｜用 GMV 公式、转化漏斗和环比数据定位问题，从宏观流失推导到具体执行动作',
+  risk:'黄色关注：工作面不够广时问题暴露少；工具使用和优先级排期尚未固化；分析框架不足会导致周报和问题定位割裂。',
+  actions:'每日工作清单固定化并复盘遗漏项｜小问｜2026-07-18｜进行中\n新任务开始前先提交优先级排序和理由｜小问｜2026-07-18｜待推进\n用 GMV 公式和转化漏斗重做一次店铺问题分析｜小问｜2026-07-19｜待推进\n每次口头沟通后用文字确认 What/Who/When/Criteria｜小问｜2026-07-19｜待推进',
+  placement:'年度建议：走 Shopee精细化店铺运营路线，重点压清单执行、数据分析和模块稳定交付。暂不建议立即定岗，应通过未来6-12个月真实业务产出完成验证。'}
+}};
+
+let data=loadData(),currentProfile=null;
+
+function clone(x){return typeof structuredClone==='function'?structuredClone(x):JSON.parse(JSON.stringify(x))}
+function lines(v){return String(v||'').split('\n').map(x=>x.trim()).filter(Boolean)}
+function split(v){return String(v||'').split('｜').map(x=>x.trim())}
+function esc(v=''){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function placeholder(v){return !v||/^待填写|^管培生 [AB]$|^暂无|^整体状态稳定/.test(String(v))}
+function defaultishText(v){return !lines(v).length||/完成组织与业务学习|首个实践任务|待通过实际任务持续观察|首次 1 对 1|补充个人感受|明确首月实践任务/.test(String(v))}
+function appendUnique(existing,seed){const seen=new Set(lines(existing));const merged=lines(existing);lines(seed).forEach(x=>{if(!seen.has(x)){merged.push(x);seen.add(x)}});return merged.join('\n')}
+function normalizeReviewRecord(x){const a=split(x);if(a.length>=4&&/^TDL|^[二三四五六七八九十]+周/.test(a[1]||''))return [a[0],a[2],a.slice(3).join('｜')].join('｜');return [a[0],a[1],a.slice(2).join('｜')].filter(Boolean).join('｜')}
+function normalizeReviewRecords(v){const seen=new Set(),out=[];lines(v).forEach(x=>{const n=normalizeReviewRecord(x);if(n&&!seen.has(n)){seen.add(n);out.push(n)}});return out.join('\n')}
+function sanitizeFloraNoSp(p){
+ const oldTag='S'+'P';
+ const replacements=[
+  [new RegExp('达人/'+oldTag+'增长项目推进','g'),'达人增长项目推进'],
+  [new RegExp('达人/'+oldTag+'增长项目','g'),'达人增长项目'],
+  [new RegExp('《达人/'+oldTag+'增长项目复盘》','g'),'《达人增长项目复盘》'],
+  [new RegExp('达人/'+oldTag+' 增长动作方案','g'),'达人增长动作方案'],
+  [new RegExp('达人/'+oldTag+' 增长动作','g'),'达人增长动作'],
+  [new RegExp('达人/'+oldTag+' 方向','g'),'达人增长方向'],
+  [new RegExp('达人/'+oldTag,'g'),'达人增长'],
+  [new RegExp(oldTag+'活动、','g'),''],
+  [new RegExp('或'+oldTag+'增长项目运营','g'),''],
+  [new RegExp('制定 '+oldTag+' 动作','g'),'制定达人动作']
+ ];
+ Object.keys(p).forEach(k=>{
+  if(typeof p[k]==='string')replacements.forEach(([from,to])=>{p[k]=p[k].replace(from,to)});
+ });
+ return p;
+}
+
+function migrateData(saved){
+ const base=clone(defaults);
+ if(!saved)return base;
+ base.updatedAt=saved.updatedAt||base.updatedAt;
+ base.reviewMechanism=saved.reviewMechanism||base.reviewMechanism;
+ Object.keys(base.people).forEach(id=>{
+  const old=saved.people?.[id]||{}, seed=defaults.people[id];
+  const p={...base.people[id],...old};
+  p.name=placeholder(p.name)?seed.name:p.name;
+  p.department=placeholder(p.department)?seed.department:p.department;
+  p.stage=placeholder(p.stage)?seed.stage:p.stage;
+  p.status=p.status||seed.status;
+  ['progress','ability','engagement','mentoringCompletion','readiness'].forEach(k=>{p[k]=Number(p[k]||seed[k])});
+  ['annualGoal','annualKeywords','annualPath','mentorCadence','passCriteria'].forEach(k=>{p[k]=defaultishText(p[k])?seed[k]:p[k]});
+  ['lastOneOnOne','goal','risk','placement','observationSummary'].forEach(k=>{if(placeholder(p[k]))p[k]=seed[k]});
+  p.reviewRecords=normalizeReviewRecords(p.reviewRecords);
+  ['plan','achievements','competencies','mentoringNotes','feedback','actions','reviewRecords'].forEach(k=>p[k]=defaultishText(p[k])?seed[k]:appendUnique(p[k],seed[k]));
+  if(placeholder(p.experience))p.experience=seed.experience;
+  if(id==='p1')sanitizeFloraNoSp(p);
+  base.people[id]=p;
+ });
+ base.seedVersion=SEED_VERSION;
+ return base;
+}
+function loadData(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY)||localStorage.getItem(LEGACY_KEY);
+  return migrateData(raw?JSON.parse(raw):null);
+ }catch{return clone(defaults)}
+}
+function saveData(){data.updatedAt=new Date().toISOString();data.seedVersion=SEED_VERSION;localStorage.setItem(STORAGE_KEY,JSON.stringify(data));render();toast('档案已保存')}
+function statusMeta(s){return s==='red'?['红色','需要介入']:s==='amber'?['黄色','需要关注']:['绿色','按计划推进']}
+function badgeClass(status){return /完成|达成|关闭|已通过/.test(status)?'green':/逾期|阻塞|风险|未通过/.test(status)?'red':/进行中|观察/.test(status)?'blue':'amber'}
+function itemRows(v,type){const arr=lines(v);if(!arr.length)return '<div class="empty">尚未填写</div>';return arr.map(x=>{const a=split(x);let detail=a.slice(1),status='';if(type==='action'){detail=a.slice(1,3);status=a[3]||'待推进'}if(type==='plan'){detail=a.slice(1,2);status=a[2]||'待开始'}return `<div class="row"><div><div class="row-main">${esc(a[0])}</div><div class="row-sub">${esc(detail.join(' · ')||'待补充说明')}</div></div>${status?`<span class="badge ${badgeClass(status)}">${esc(status)}</span>`:''}</div>`}).join('')}
+function pathRows(v){const arr=lines(v);if(!arr.length)return '<div class="empty">尚未填写年度路径</div>';return `<div class="path">${arr.map(x=>{const a=split(x);const status=a[4]||'待推进';return `<div class="path-item"><div class="path-time">${esc(a[0]||'待定')}</div><div class="path-stage">${esc(a[1]||'阶段')}</div><div class="path-task">${esc(a[2]||'待补充培养重点')}</div><div class="path-output"><strong>产出：</strong>${esc(a[3]||'待补充')}</div><span class="badge ${badgeClass(status)}">${esc(status)}</span></div>`}).join('')}</div>`}
+function recordItem(x){const a=split(normalizeReviewRecord(x));return `<div class="timeline-item"><div class="timeline-date">${esc(a[0]||'待补充日期')}</div><div class="timeline-title">${esc(a[1]||'待补充观察')}</div><div class="timeline-action">${esc(a[2]||'待补充建议动作')}</div></div>`}
+function recordRows(v){const arr=lines(v);if(!arr.length)return '<div class="empty">暂无复盘留档</div>';const first=arr.slice(0,4).map(recordItem).join('');if(arr.length<=4)return `<div class="timeline">${first}</div>`;return `<div class="timeline">${first}</div><details class="history"><summary>展开其余 ${arr.length-4} 条历史记录</summary><div class="timeline">${arr.slice(4).map(recordItem).join('')}</div></details>`}
+function reviewRows(){return `<div class="review-grid">${data.reviewMechanism.map(x=>{const a=split(x);return `<div class="review-row"><div class="review-time">${esc(a[0])}</div><div class="review-focus"><strong>评估重点：</strong>${esc(a[1])}</div><div class="review-decision"><strong>发展决策：</strong>${esc(a[2])}</div></div>`}).join('')}</div>`}
+function keywordRows(p){return `<div class="keywords">${split(p.annualKeywords).filter(Boolean).map(k=>`<span class="keyword">${esc(k)}</span>`).join('')}</div>`}
+
+function render(){
+ const people=Object.values(data.people);const avg=k=>Math.round(people.reduce((s,p)=>s+(Number(p[k])||0),0)/people.length);const risks=people.filter(p=>p.status!=='green').length;
+ document.getElementById('updatedAt').textContent=`最近更新：${new Date(data.updatedAt).toLocaleString('zh-CN')} · 未来12个月培养路径已纳入看板`;
+ document.getElementById('overview').innerHTML=`<section class="metrics"><div class="metric"><div class="label">在培人数</div><div class="num">${people.length}</div><div class="hint">Flora / 小问独立档案</div></div><div class="metric"><div class="label">平均计划进度</div><div class="num">${avg('progress')}%</div><div class="hint">短期计划与年度路径</div></div><div class="metric"><div class="label">平均能力达成</div><div class="num">${avg('ability')}%</div><div class="hint">基于事实证据评价</div></div><div class="metric"><div class="label">带教执行率</div><div class="num">${avg('mentoringCompletion')}%</div><div class="hint">业务导师 + 发展导师</div></div><div class="metric"><div class="label">定岗准备度</div><div class="num">${avg('readiness')}%</div><div class="hint">6-12个月真实产出验证</div></div><div class="metric"><div class="label">需关注人数</div><div class="num">${risks}</div><div class="hint">两位当前均为黄色关注</div></div></section><section class="grid"><div class="card"><div class="card-title"><div><div class="section-kicker">01 人员概览</div><h2>人员培养盘面</h2></div><span class="sub">点击姓名进入档案</span></div><div class="people">${people.map(personCard).join('')}</div></div><div class="card"><div class="card-title"><div><div class="section-kicker">10 行动闭环</div><h2>近期带教动作</h2></div></div><div class="todo">${people.flatMap(p=>lines(p.actions).slice(0,2).map(x=>todoItem(p,x))).join('')||'<div class="empty">暂无待办</div>'}</div></div></section><section class="wide-grid"><div class="card"><div class="card-title"><div><div class="section-kicker">年度培养机制</div><h2>季度评估与发展决策</h2></div></div>${reviewRows()}</div><div class="card"><div class="card-title"><div><div class="section-kicker">年度结论</div><h2>定岗倾向</h2></div></div><div class="insight-box">Flora 建议走 TK增长型运营路线，重点压项目推进和增长结果；小问建议走 Shopee精细化店铺运营路线，重点压清单执行、数据分析和模块稳定交付。两位均不建议立即定岗，应通过未来6-12个月的真实业务产出完成验证。</div></div></section>`;
+ people.forEach(p=>{document.getElementById(p.id).innerHTML=profile(p);document.querySelector(`.tab[data-view="${p.id}"]`).textContent=p.name});
+}
+function personCard(p){const sm=statusMeta(p.status);return `<div class="person"><div class="person-head"><div class="avatar">${esc(p.name.slice(-1))}</div><div><div class="name"><button class="linkbtn" onclick="showView('${p.id}')">${esc(p.name)}</button></div><div class="meta">${esc(p.department)} · ${esc(p.stage)}</div></div></div><div><div class="small-label">计划进度</div><div class="value">${p.progress}%</div><div class="bar"><span style="width:${p.progress}%"></span></div></div><div><div class="small-label">能力达成</div><div class="value">${p.ability}%</div></div><div><div class="small-label">当前状态</div><span class="badge ${p.status}">${sm[0]} · ${sm[1]}</span></div></div>`}
+function todoItem(p,x){const a=split(x);return `<div class="todo-item"><span class="dot"></span><div><div class="todo-main">${esc(a[0])}</div><div class="todo-sub">${esc(p.name)} · ${esc(a[1]||'待明确负责人')}</div></div><span class="date">${esc(a[2]||'待定')}</span></div>`}
+function profile(p){const sm=statusMeta(p.status);return `<section class="profile-top"><div class="card"><div class="profile-id"><div class="avatar">${esc(p.name.slice(-1))}</div><div><div class="profile-name">${esc(p.name)}</div><div class="meta">${esc(p.department)} · ${esc(p.stage)}</div><div style="margin-top:8px"><span class="badge ${p.status}">${sm[0]} · ${sm[1]}</span></div></div></div><div class="info-grid" style="margin-top:20px"><div><div class="small-label">带教人</div><div class="value">${esc(p.mentor)}</div></div><div><div class="small-label">入职日期</div><div class="value">${esc(p.joinDate||'待填写')}</div></div><div><div class="small-label">最近 1 对 1</div><div class="value">${esc(p.lastOneOnOne||'待安排')}</div></div></div></div><div class="card"><div class="card-title"><div><div class="section-kicker">培养健康度</div><h2>阶段状态</h2></div><button class="linkbtn" onclick="openEdit('${p.id}')">编辑档案 →</button></div><div class="health"><div class="health-item"><div class="small-label">计划进度</div><div class="health-score">${p.progress}%</div><div class="bar"><span style="width:${p.progress}%"></span></div></div><div class="health-item"><div class="small-label">能力达成</div><div class="health-score">${p.ability}%</div><div class="bar"><span style="width:${p.ability}%"></span></div></div><div class="health-item"><div class="small-label">投入体验</div><div class="health-score">${p.engagement}%</div><div class="bar"><span style="width:${p.engagement}%"></span></div></div><div class="health-item"><div class="small-label">带教执行</div><div class="health-score">${p.mentoringCompletion}%</div><div class="bar"><span style="width:${p.mentoringCompletion}%"></span></div></div><div class="health-item"><div class="small-label">定岗准备</div><div class="health-score">${p.readiness}%</div><div class="bar"><span style="width:${p.readiness}%"></span></div></div></div><div style="margin-top:15px"><div class="small-label">本阶段培养目标</div><div class="value">${esc(p.goal||'待填写')}</div></div></div></section><section class="profile-grid"><div class="card" style="grid-column:1/-1"><div class="card-title"><div><div class="section-kicker">年度培养方案</div><h2>一年培养目标与路径</h2></div></div><div class="insight-box">${esc(p.annualGoal||'暂无年度培养目标')}</div>${keywordRows(p)}<div style="height:14px"></div>${pathRows(p.annualPath)}</div><div class="card"><div class="card-title"><div><div class="section-kicker">带教机制</div><h2>关键带教动作 / 节奏</h2></div></div><div class="section-list">${itemRows(p.mentorCadence)}</div></div><div class="card"><div class="card-title"><div><div class="section-kicker">阶段评估</div><h2>通过标准</h2></div></div><div class="insight-box">${esc(p.passCriteria||'暂无通过标准')}</div></div><div class="card" style="grid-column:1/-1"><div class="card-title"><div><div class="section-kicker">来自每日问题分析 / 复盘</div><h2>观察快照与历史留档</h2></div></div><div class="insight-box">${esc(p.observationSummary||'暂无观察快照')}</div>${recordRows(p.reviewRecords)}</div><div class="card"><div class="card-title"><div><div class="section-kicker">02 培养计划</div><h2>短期计划与里程碑</h2></div></div><div class="section-list">${itemRows(p.plan,'plan')}</div></div><div class="card"><div class="card-title"><div><div class="section-kicker">03 工作成果</div><h2>项目与产出</h2></div></div><div class="section-list">${itemRows(p.achievements)}</div></div><div class="card"><div class="card-title"><div><div class="section-kicker">04 能力发展</div><h2>能力与事实证据</h2></div></div><div class="section-list">${itemRows(p.competencies)}</div></div><div class="card"><div class="card-title"><div><div class="section-kicker">05 带教过程</div><h2>辅导与反馈记录</h2></div></div><div class="section-list">${itemRows(p.mentoringNotes)}</div></div><div class="card"><div class="card-title"><div><div class="section-kicker">06 体验与状态</div><h2>投入、压力与兴趣</h2></div></div><div class="row-sub" style="font-size:14px;color:var(--ink)">${esc(p.experience||'暂无记录')}</div></div><div class="card"><div class="card-title"><div><div class="section-kicker">07 多方评价</div><h2>自评与相关方反馈</h2></div></div><div class="section-list">${itemRows(p.feedback)}</div></div><div class="card"><div class="card-title"><div><div class="section-kicker">08 风险预警</div><h2>风险与所需支持</h2></div></div><div class="row-sub" style="font-size:14px;color:var(--ink)">${esc(p.risk||'暂无记录')}</div></div><div class="card"><div class="card-title"><div><div class="section-kicker">10 行动闭环</div><h2>下一步行动</h2></div></div><div class="section-list">${itemRows(p.actions,'action')}</div></div><div class="card" style="grid-column:1/-1"><div class="card-title"><div><div class="section-kicker">09 发展决策</div><h2>定岗方向与发展建议</h2></div></div><div class="row-sub" style="font-size:14px;color:var(--ink)">${esc(p.placement||'待培养中观察')}</div></div></section>`}
+function showView(id){currentProfile=id==='overview'?null:id;document.querySelectorAll('.view,.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelector(`.tab[data-view="${id}"]`).classList.add('active');scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function openEdit(id){const p=data.people[id],f=document.getElementById('editForm');Object.keys(p).forEach(k=>{if(f.elements[k])f.elements[k].value=p[k]??''});document.getElementById('editDialog').showModal()}
+document.getElementById('editForm').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));['progress','ability','engagement','mentoringCompletion','readiness'].forEach(k=>o[k]=Number(o[k]));data.people[o.id]={...data.people[o.id],...o};editDialog.close();saveData()};
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`管培生带教看板备份-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);toast('备份文件已生成')}
+function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!x.people?.p1||!x.people?.p2)throw 0;data=migrateData(x);saveData();toast('数据已恢复')}catch{alert('无法识别这个备份文件，请选择由本看板生成的 JSON 文件。')}};reader.readAsText(file);e.target.value=''}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+render();
+</script>
+</body>
+</html>
